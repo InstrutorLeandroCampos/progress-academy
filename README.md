@@ -6,8 +6,8 @@ completa em [specs/project-spec.md](specs/project-spec.md) e
 
 ## Stack
 
-Go + Fiber, `html/template` (SSR) + HTMX, MySQL, Mercado Pago. Sem
-frontend separado — toda a renderização é server-side.
+Go + Fiber, `html/template` (SSR) + HTMX, MySQL (via sqlx), Mercado
+Pago. Sem frontend separado — toda a renderização é server-side.
 
 ## Requisitos
 
@@ -17,14 +17,24 @@ frontend separado — toda a renderização é server-side.
 ## Setup local
 
 1. Copie `.env.example` para `.env` e ajuste as credenciais do MySQL.
-2. Crie o banco (`CREATE DATABASE progress_academy;`).
+2. Crie o banco (`CREATE DATABASE progress_academy CHARACTER SET utf8mb4;`).
 3. Rode as migrations:
 
    ```
    go run ./cmd/migrate up
    ```
 
-4. Suba o servidor:
+   Isso já popula a tabela `courses` com os 5 cursos do catálogo
+   (preços e descrições são placeholder — ver
+   `migrations/000010_seed_courses.up.sql`).
+
+4. Crie o primeiro usuário admin (não há cadastro público de admin):
+
+   ```
+   go run ./cmd/createadmin -name "Seu nome" -email admin@progress.academy -password "senha-forte"
+   ```
+
+5. Suba o servidor:
 
    ```
    go run ./cmd/server
@@ -36,6 +46,29 @@ frontend separado — toda a renderização é server-side.
 Se preferir, os mesmos comandos estão disponíveis via `make dev`,
 `make migrate-up`, `make migrate-down`, `make build` (requer `make`
 instalado).
+
+## Rotas
+
+| Rota | Método | Descrição |
+|---|---|---|
+| `/` | GET | Home institucional |
+| `/cursos` | GET | Listagem de cursos |
+| `/cursos/:slug` | GET | Detalhes do curso |
+| `/metodologia` | GET | Página de metodologia |
+| `/leads` | POST | Captura de lead (form home/curso, via HTMX) |
+| `/login` | GET/POST | Login (e-mail + senha) |
+| `/logout` | POST | Encerra a sessão |
+| `/admin/leads` | GET | Painel de leads — requer papel `admin` |
+
+## Autenticação
+
+Login por e-mail + senha (hash bcrypt) com sessão via cookie
+(`internal/auth`, `internal/server/middleware.go`). Por enquanto só o
+papel `admin` tem uma área protegida (`/admin/leads`); cadastro/login
+de aluno e o restante do fluxo de autorização por matrícula entram
+junto com o checkout. Todos os formulários (`login`, `leads`, logout)
+são protegidos por CSRF (`gofiber/fiber/v2/middleware/csrf`, token
+amarrado à sessão).
 
 ## Migrations
 
@@ -55,23 +88,28 @@ para `payments`, e a constraint é adicionada em
 
 ```
 cmd/
-  server/     entrypoint HTTP
-  migrate/    runner de migrations
+  server/       entrypoint HTTP
+  migrate/      runner de migrations
+  createadmin/  bootstrap do primeiro usuário admin
 internal/
   config/     carregamento de config por ambiente (.env)
   database/   conexão MySQL via sqlx
-  server/     app Fiber, middlewares, rotas
+  models/     entidades de domínio (User, Course, Lead)
+  store/      acesso a dados (queries sqlx por entidade)
+  auth/       hashing de senha (bcrypt) e sessão de login
+  server/     app Fiber, middlewares (sessão, CSRF, role), rotas
   handlers/   handlers HTTP
 migrations/   migrations SQL (golang-migrate)
 web/
-  templates/  views html/template
+  templates/  views html/template (layout, partials, páginas, admin)
   static/     css/js/imagens
 ```
 
 ## Estado atual
 
-Este é o setup inicial (Fase 0 do roadmap): estrutura do projeto,
-conexão com o banco, migrations e uma home de exemplo aplicando os
-tokens do design system. Os módulos de autenticação, checkout, LMS e
-admin descritos em `specs/project-spec.md` ainda não foram
-implementados.
+Fase 0 (setup) e Fase 1 (site institucional + captura de leads) do
+roadmap estão implementadas, com uma fatia da Fase 2 adiantada
+(login/sessão) só o suficiente para proteger o painel admin. Ainda
+faltam: checkout Mercado Pago, cadastro/login de aluno e autorização
+por matrícula, LMS (área do aluno) e o restante do painel
+administrativo (CRUD de cursos/módulos/aulas, gestão de matrículas).

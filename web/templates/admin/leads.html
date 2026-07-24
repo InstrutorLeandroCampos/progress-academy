@@ -1,0 +1,43 @@
+<main class="container" style="padding-block: var(--space-8);">
+    <div class="admin-header">
+        <div>
+            <p class="prompt">$ admin / leads</p>
+            <h1>leads</h1>
+        </div>
+        <form method="POST" action="/logout">
+            <input type="hidden" name="_csrf" value="{{.CSRFToken}}">
+            <button class="btn" type="submit">[ sair ]</button>
+        </form>
+    </div>
+
+    <div class="table-wrap">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>nome</th>
+                    <th>e-mail</th>
+                    <th>whatsapp</th>
+                    <th>curso de interesse</th>
+                    <th>status</th>
+                    <th>recebido em</th>
+                </tr>
+            </thead>
+            <tbody>
+                {{range .Leads}}
+                <tr>
+                    <td>{{.Name}}</td>
+                    <td>{{.Email}}</td>
+                    <td>{{.WhatsApp}}</td>
+                    <td>{{if .CourseTitle}}{{.CourseTitle}}{{else}}—{{end}}</td>
+                    <td><span class="badge badge--{{.Status}}">{{.Status}}</span></td>
+                    <td>{{.CreatedAt.Format "02/01/2006 15:04"}}</td>
+                </tr>
+                {{else}}
+                <tr>
+                    <td colspan="6">nenhum lead recebido ainda.</td>
+                </tr>
+                {{end}}
+            </tbody>
+        </table>
+    </div>
+</main>

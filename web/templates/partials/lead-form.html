@@ -1,0 +1,25 @@
+<form id="lead-form" class="lead-form" hx-post="/leads" hx-target="#lead-form" hx-swap="outerHTML">
+    <input type="hidden" name="_csrf" value="{{.CSRFToken}}">
+    {{if .Form.CourseID}}<input type="hidden" name="course_id" value="{{.Form.CourseID}}">{{end}}
+
+    {{if .Form.Sent}}
+        <p class="lead-form__success">recebemos seu contato — um instrutor fala com você em breve.<span class="cursor" aria-hidden="true"></span></p>
+    {{else}}
+        {{if .Form.Error}}<p class="lead-form__error">{{.Form.Error}}</p>{{end}}
+
+        <label class="field">
+            <span>nome</span>
+            <input type="text" name="name" value="{{.Form.Name}}" required>
+        </label>
+        <label class="field">
+            <span>e-mail</span>
+            <input type="email" name="email" value="{{.Form.Email}}" required>
+        </label>
+        <label class="field">
+            <span>whatsapp</span>
+            <input type="text" name="whatsapp" value="{{.Form.WhatsApp}}" required>
+        </label>
+
+        <button class="btn btn--primary" type="submit">[ falar com instrutor ]</button>
+    {{end}}
+</form>

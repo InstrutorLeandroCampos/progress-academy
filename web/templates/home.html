@@ -1,15 +1,42 @@
-<main class="container" style="padding-block: var(--space-8);">
-    <p class="prompt">$ progress-academy</p>
+<main>
+    <section class="container" style="padding-block: var(--space-8);">
+        <p class="prompt">$ progress-academy</p>
 
-    <div class="terminal-window">
-        <div class="terminal-window__bar">
-            <span class="terminal-window__dots">● ● ●</span>
-            <span>progress-academy — zsh — 120×32</span>
+        <div class="terminal-window">
+            <div class="terminal-window__bar">
+                <span class="terminal-window__dots">● ● ●</span>
+                <span>progress-academy — zsh — 120×32</span>
+            </div>
+            <div class="terminal-window__body">
+                <h1 class="display">formação em tecnologia, sem enrolação<span class="cursor" aria-hidden="true"></span></h1>
+                <p>aulas síncronas com instrutor + material assíncrono para você seguir no seu ritmo. acesso por 1 ano, comunidade exclusiva no Discord.</p>
+                <a class="btn btn--primary" href="/cursos">[ ver cursos ]</a>
+            </div>
         </div>
-        <div class="terminal-window__body">
-            <h1 class="display">formação em tecnologia, sem enrolação<span class="cursor" aria-hidden="true"></span></h1>
-            <p>aulas síncronas com instrutor + material assíncrono para você seguir no seu ritmo.</p>
-            <a class="btn btn--primary" href="#cursos">[ ver cursos ]</a>
+    </section>
+
+    <section class="container" id="cursos" style="padding-block: var(--space-6);">
+        <p class="prompt">$ cursos</p>
+        <h2>escolha sua trilha</h2>
+
+        <div class="course-grid">
+            {{range .Courses}}
+            <a class="course-card" href="/cursos/{{.Slug}}">
+                <div class="course-card__header">{{.Title}}</div>
+                <div class="course-card__body">{{.Description}}</div>
+                <div class="course-card__footer">
+                    <span>R$ {{printf "%.2f" .Price}}</span>
+                    <span>{{.DurationAccessDays}} dias de acesso</span>
+                </div>
+            </a>
+            {{end}}
         </div>
-    </div>
+    </section>
+
+    <section class="container" style="padding-block: var(--space-6);">
+        <p class="prompt">~/falar com instrutor</p>
+        <h2>ficou com dúvida sobre algum curso?</h2>
+        <p>deixe seu contato — um instrutor te chama no whatsapp.</p>
+        {{template "partials/lead-form" .}}
+    </section>
 </main>

@@ -1,0 +1,18 @@
+<main class="container" style="padding-block: var(--space-8);">
+    <p class="prompt">$ cursos</p>
+    <h1>escolha sua trilha</h1>
+    <p>ensino híbrido: aulas síncronas com instrutor + material assíncrono no seu ritmo.</p>
+
+    <div class="course-grid">
+        {{range .Courses}}
+        <a class="course-card" href="/cursos/{{.Slug}}">
+            <div class="course-card__header">{{.Title}}</div>
+            <div class="course-card__body">{{.Description}}</div>
+            <div class="course-card__footer">
+                <span>R$ {{printf "%.2f" .Price}}</span>
+                <span>{{.DurationAccessDays}} dias de acesso</span>
+            </div>
+        </a>
+        {{end}}
+    </div>
+</main>

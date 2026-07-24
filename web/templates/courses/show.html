@@ -1,0 +1,28 @@
+<main class="container" style="padding-block: var(--space-8);">
+    <p class="prompt">$ cursos / {{.Course.Slug}}</p>
+    <h1>{{.Course.Title}}</h1>
+    <p>{{.Course.Description}}</p>
+
+    <div class="terminal-window">
+        <div class="terminal-window__bar">
+            <span class="terminal-window__dots">● ● ●</span>
+            <span>{{.Course.Slug}} — grade</span>
+        </div>
+        <div class="terminal-window__body">
+            <p>preço: R$ {{printf "%.2f" .Course.Price}}</p>
+            <p>acesso: {{.Course.DurationAccessDays}} dias a partir da matrícula</p>
+            {{if .Course.HasCareerMentoring}}<p>+ mentoria de carreira com especialista em RH</p>{{end}}
+            {{if .Course.HasEnglish}}<p>+ inglês instrumental para tecnologia</p>{{end}}
+            <p>+ comunidade exclusiva no Discord</p>
+            <p>+ contato direto com instrutores</p>
+        </div>
+    </div>
+
+    <!-- checkout (Mercado Pago) entra na Fase 2; por ora, o CTA principal
+         é falar com um instrutor via formulário de lead. -->
+    <section style="padding-block: var(--space-6);">
+        <p class="prompt">~/falar com instrutor</p>
+        <h2>quer saber mais sobre esse curso?</h2>
+        {{template "partials/lead-form" .}}
+    </section>
+</main>

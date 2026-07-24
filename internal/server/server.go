@@ -6,6 +6,7 @@ import (
 	"log"
 
 	"github.com/gofiber/fiber/v2"
+	"github.com/gofiber/fiber/v2/middleware/csrf"
 	"github.com/gofiber/fiber/v2/middleware/logger"
 	"github.com/gofiber/fiber/v2/middleware/recover"
 	"github.com/gofiber/fiber/v2/middleware/session"
@@ -13,6 +14,7 @@ import (
 	"github.com/jmoiron/sqlx"
 
 	"progress-academy/internal/config"
+	"progress-academy/internal/handlers"
 )
 
 // Deps concentra as dependências compartilhadas pelos handlers.
@@ -44,6 +46,14 @@ func New(cfg config.Config, db *sqlx.DB) *fiber.App {
 		CookieSecure:   cfg.IsProduction(),
 		CookieSameSite: "Lax",
 	})
+
+	app.Use(csrf.New(csrf.Config{
+		Session:        store,
+		KeyLookup:      "form:_csrf",
+		ContextKey:     handlers.CSRFContextKey,
+		CookieSecure:   cfg.IsProduction(),
+		CookieSameSite: "Lax",
+	}))
 
 	deps := Deps{Config: cfg, DB: db, Session: store}
 	registerRoutes(app, deps)

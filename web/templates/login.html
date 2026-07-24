@@ -1,0 +1,21 @@
+<main class="container" style="padding-block: var(--space-8); max-width: 420px;">
+    <p class="prompt">$ login</p>
+    <h1>entrar</h1>
+
+    <form method="POST" action="/login" class="lead-form">
+        <input type="hidden" name="_csrf" value="{{.CSRFToken}}">
+
+        {{if .Error}}<p class="lead-form__error">{{.Error}}</p>{{end}}
+
+        <label class="field">
+            <span>e-mail</span>
+            <input type="email" name="email" value="{{.Email}}" required autofocus>
+        </label>
+        <label class="field">
+            <span>senha</span>
+            <input type="password" name="password" required>
+        </label>
+
+        <button class="btn btn--primary" type="submit">[ entrar ]</button>
+    </form>
+</main>
