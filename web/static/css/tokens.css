@@ -1,0 +1,45 @@
+/*
+ * Design tokens — Progress Academy
+ * Fonte: specs/design-system.md. Dark mode é o modo padrão da marca;
+ * light mode é uma alternativa suportada via [data-theme="light"].
+ */
+
+:root,
+:root[data-theme="dark"] {
+    --ink-900: #0A0A0A;
+    --paper-000: #F7F6F2;
+    --gray-600: #8A8D85;
+    --gray-300: #D8D7D0;
+    --gray-800: #2A2B28;
+    --signal-green: #39D98A;
+    --signal-red: #FF5F56;
+
+    --color-bg: var(--ink-900);
+    --color-fg: var(--paper-000);
+    --color-border: var(--gray-800);
+    --color-muted: var(--gray-600);
+}
+
+:root[data-theme="light"] {
+    --color-bg: var(--paper-000);
+    --color-fg: var(--ink-900);
+    --color-border: var(--gray-300);
+    --color-muted: var(--gray-600);
+}
+
+:root {
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --font-body: "Inter", system-ui, -apple-system, sans-serif;
+
+    --space-1: 8px;
+    --space-2: 16px;
+    --space-3: 24px;
+    --space-4: 32px;
+    --space-6: 48px;
+    --space-8: 64px;
+
+    --radius-control: 2px;
+    --radius-card: 0px;
+
+    --container-max: 1200px;
+}

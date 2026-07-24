@@ -1,0 +1,163 @@
+/*
+ * Estilos base — Progress Academy
+ * Ver specs/design-system.md para a especificação completa. Este arquivo
+ * cobre apenas o necessário para o setup inicial (reset, tipografia,
+ * janela de terminal, botão primário, cursor piscante); os demais
+ * componentes entram junto com as páginas que os usam.
+ */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: var(--color-bg);
+    color: var(--color-fg);
+    font-family: var(--font-body);
+    font-size: 17px;
+    line-height: 1.65;
+}
+
+.container {
+    max-width: var(--container-max);
+    margin-inline: auto;
+    padding-inline: var(--space-3);
+}
+
+h1,
+h2,
+h3 {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    margin: 0 0 var(--space-2);
+}
+
+h1 {
+    font-size: 40px;
+    line-height: 1.1;
+}
+
+h2 {
+    font-size: 28px;
+    line-height: 1.2;
+}
+
+h3 {
+    font-size: 20px;
+    line-height: 1.3;
+}
+
+.display {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: 56px;
+    line-height: 1.05;
+    margin: 0 0 var(--space-2);
+}
+
+p {
+    margin: 0 0 var(--space-2);
+}
+
+a {
+    color: inherit;
+}
+
+/* Prompt / eyebrow — prefixo tipo terminal antes de títulos de seção */
+.prompt {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--signal-green);
+    margin-bottom: var(--space-1);
+}
+
+/* Janela de terminal — elemento de assinatura */
+.terminal-window {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    background: var(--color-bg);
+}
+
+.terminal-window__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-1) var(--space-2);
+    border-bottom: 1px solid var(--color-border);
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--color-muted);
+}
+
+.terminal-window__dots {
+    letter-spacing: 4px;
+}
+
+.terminal-window__body {
+    padding: var(--space-4);
+    font-family: var(--font-mono);
+}
+
+/* Cursor piscante — único elemento animado por padrão */
+.cursor {
+    display: inline-block;
+    width: 0.55em;
+    height: 1em;
+    background: var(--signal-green);
+    vertical-align: text-bottom;
+    animation: blink 1s step-end infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cursor {
+        animation: none;
+    }
+}
+
+@keyframes blink {
+    0%,
+    50% {
+        opacity: 1;
+    }
+    50.01%,
+    100% {
+        opacity: 0;
+    }
+}
+
+/* Botões */
+.btn {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: 15px;
+    padding: var(--space-1) var(--space-2);
+    border-radius: var(--radius-control);
+    border: 1px solid var(--color-fg);
+    background: transparent;
+    color: var(--color-fg);
+    text-decoration: none;
+    cursor: pointer;
+    transition: border-color 140ms ease, color 140ms ease, background-color 140ms ease;
+}
+
+.btn:focus-visible {
+    outline: 2px solid var(--signal-green);
+    outline-offset: 2px;
+}
+
+.btn--primary {
+    background: var(--signal-green);
+    border-color: var(--signal-green);
+    color: var(--ink-900);
+}

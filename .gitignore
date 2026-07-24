@@ -1,0 +1,11 @@
+# ambiente
+.env
+
+# binários
+/bin/
+*.exe
+*.exe~
+*.test
+
+# outros
+/tmp/
